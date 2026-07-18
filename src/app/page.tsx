@@ -1,66 +1,114 @@
-import Image from "next/image";
 import styles from "./page.module.css";
+import MovieGallery from "../components/MovieGallery";
+import ProductList from "../components/ProductList";
+import ProfileCard from "../components/ProfileCard";
+import RegisterForm from "../components/RegisterForm";
+import SalesDashboard from "../components/SalesDashboard";
+import ShoppingCart from "../components/ShoppingCart";
+
+interface ProfileProps {
+  nombre: string;
+  rol: string;
+  tecnologias: string[];
+  avatar?: string;
+  disponible?: boolean;
+}
+
+const perfiles: ProfileProps[] = [
+  {
+    nombre: "Ana Garcia",
+    rol: "Frontend Developer",
+    tecnologias: ["React", "TypeScript", "Next.js"],
+    disponible: true,
+  },
+  {
+    nombre: "Carlos Mejia",
+    rol: "Full Stack Developer",
+    tecnologias: ["Node.js", "React", "PostgreSQL"],
+    disponible: false,
+  },
+  {
+    nombre: "Maria Torres",
+    rol: "UI/UX Designer & Dev",
+    tecnologias: ["Figma", "React", "CSS Modules"],
+    disponible: true,
+  },
+];
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className={styles.main}>
+      <div className={styles.container}>
+        <h1 className={styles.title}>Guia 3 - Componentes React con TypeScript</h1>
+        <p className={styles.subtitle}>
+          Ejercicios principales y complementarios implementados en Next.js.
+        </p>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Ejercicio 1 - Tarjeta de Perfil</h2>
+          <p className={styles.sectionText}>
+            Componentes reutilizables con interfaces y props tipadas.
           </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <div className={styles.profileGrid}>
+            {perfiles.map((perfil: ProfileProps) => (
+              <ProfileCard
+                key={perfil.nombre}
+                nombre={perfil.nombre}
+                rol={perfil.rol}
+                tecnologias={perfil.tecnologias}
+                avatar={perfil.avatar}
+                disponible={perfil.disponible}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Ejercicio 2 - Lista de Productos</h2>
+          <p className={styles.sectionText}>
+            Filtro por categoria con useState&lt;string&gt; y .filter().
+          </p>
+          <ProductList />
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Ejercicio 3 - Formulario de Registro</h2>
+          <p className={styles.sectionText}>
+            Validacion en tiempo real con type de union y Record&lt;Campo, string&gt;.
+          </p>
+          <div className={styles.formWrap}>
+            <RegisterForm />
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Ejercicio 4 - Carrito de Compras</h2>
+          <p className={styles.sectionText}>
+            Composicion de componentes y comunicacion hijo a padre con funciones.
+          </p>
+          <ShoppingCart />
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>
+            Complementario 1 - Galeria de Peliculas con Modal
+          </h2>
+          <p className={styles.sectionText}>
+            Grid de peliculas, modal reutilizable tipado y cierre por boton o clic fuera.
+          </p>
+          <MovieGallery />
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>
+            Complementario 2 - Dashboard de Estadisticas
+          </h2>
+          <p className={styles.sectionText}>
+            JSON local, selector de periodo, tarjetas de resumen y tabla ordenable.
+          </p>
+          <SalesDashboard />
+        </section>
+      </div>
+    </main>
   );
 }

@@ -1,0 +1,14 @@
+[
+  { "mes": "Enero", "trimestre": "Q1", "ventas": 12400 },
+  { "mes": "Febrero", "trimestre": "Q1", "ventas": 15800 },
+  { "mes": "Marzo", "trimestre": "Q1", "ventas": 18100 },
+  { "mes": "Abril", "trimestre": "Q2", "ventas": 16900 },
+  { "mes": "Mayo", "trimestre": "Q2", "ventas": 21450 },
+  { "mes": "Junio", "trimestre": "Q2", "ventas": 23700 },
+  { "mes": "Julio", "trimestre": "Q3", "ventas": 19900 },
+  { "mes": "Agosto", "trimestre": "Q3", "ventas": 25300 },
+  { "mes": "Septiembre", "trimestre": "Q3", "ventas": 22150 },
+  { "mes": "Octubre", "trimestre": "Q4", "ventas": 27800 },
+  { "mes": "Noviembre", "trimestre": "Q4", "ventas": 31200 },
+  { "mes": "Diciembre", "trimestre": "Q4", "ventas": 35600 }
+]
