@@ -37,12 +37,12 @@ function ProductItem({ producto, onAgregar }: ProductItemProps): React.JSX.Eleme
   return (
     <article
       style={{
-        background: "#fff",
-        border: "1px solid #e2e8f0",
+        background: "var(--bg-card)",
+        border: "1px solid var(--border)",
         borderRadius: "10px",
         padding: "16px",
         textAlign: "center",
-        boxShadow: "0 2px 6px rgba(0,63,127,.06)",
+        boxShadow: "0 2px 6px var(--shadow)",
       }}
     >
       <div
@@ -53,17 +53,17 @@ function ProductItem({ producto, onAgregar }: ProductItemProps): React.JSX.Eleme
           height: "54px",
           margin: "0 auto 10px",
           borderRadius: "16px",
-          background: "#e6f1fb",
-          color: "#003f7f",
+          background: "var(--accent-soft)",
+          color: "var(--accent)",
           fontWeight: 800,
         }}
       >
         {producto.icono}
       </div>
-      <h4 style={{ margin: "0 0 6px", color: "#001f3f", fontSize: ".9rem" }}>
+      <h4 style={{ margin: "0 0 6px", color: "var(--text-primary)", fontSize: ".9rem" }}>
         {producto.nombre}
       </h4>
-      <p style={{ color: "#003f7f", fontWeight: 800, margin: "0 0 12px" }}>
+      <p style={{ color: "var(--accent)", fontWeight: 800, margin: "0 0 12px" }}>
         ${producto.precio.toLocaleString()}
       </p>
       <button
@@ -72,7 +72,7 @@ function ProductItem({ producto, onAgregar }: ProductItemProps): React.JSX.Eleme
         style={{
           width: "100%",
           padding: "7px",
-          background: "#003f7f",
+          background: "var(--accent)",
           color: "#fff",
           border: "none",
           borderRadius: "6px",
@@ -103,7 +103,7 @@ function CartSummary({
 
   if (carrito.length === 0) {
     return (
-      <div style={{ textAlign: "center", padding: "32px", color: "#5a6a7e" }}>
+      <div style={{ textAlign: "center", padding: "32px", color: "var(--text-secondary)" }}>
         <p>El carrito esta vacio</p>
       </div>
     );
@@ -119,15 +119,15 @@ function CartSummary({
           marginBottom: "16px",
         }}
       >
-        <h3 style={{ margin: 0, color: "#001f3f" }}>Tu carrito ({totalItems})</h3>
+        <h3 style={{ margin: 0, color: "var(--text-primary)" }}>Tu carrito ({totalItems})</h3>
         <button
           type="button"
           onClick={onLimpiar}
           style={{
             padding: "4px 14px",
-            background: "#fdf0ee",
-            color: "#c0392b",
-            border: "1px solid #c0392b",
+            background: "var(--bg-danger)",
+            color: "var(--danger)",
+            border: "1px solid var(--danger)",
             borderRadius: "6px",
             cursor: "pointer",
             fontSize: ".8rem",
@@ -146,7 +146,7 @@ function CartSummary({
             alignItems: "center",
             gap: "12px",
             padding: "10px 0",
-            borderBottom: "1px solid #e2e8f0",
+            borderBottom: "1px solid var(--border)",
           }}
         >
           <span
@@ -156,8 +156,8 @@ function CartSummary({
               width: "36px",
               height: "36px",
               borderRadius: "10px",
-              background: "#e6f1fb",
-              color: "#003f7f",
+              background: "var(--accent-soft)",
+              color: "var(--accent)",
               fontSize: ".75rem",
               fontWeight: 800,
             }}
@@ -165,10 +165,10 @@ function CartSummary({
             {item.icono}
           </span>
           <div style={{ flex: 1 }}>
-            <p style={{ margin: 0, fontWeight: 600, fontSize: ".88rem", color: "#1a2332" }}>
+            <p style={{ margin: 0, fontWeight: 600, fontSize: ".88rem", color: "var(--text-body)" }}>
               {item.nombre}
             </p>
-            <p style={{ margin: 0, fontSize: ".78rem", color: "#5a6a7e" }}>
+            <p style={{ margin: 0, fontSize: ".78rem", color: "var(--text-secondary)" }}>
               ${item.precio} x {item.cantidad} ={" "}
               <strong>${(item.precio * item.cantidad).toLocaleString()}</strong>
             </p>
@@ -181,7 +181,7 @@ function CartSummary({
               background: "none",
               border: "none",
               cursor: "pointer",
-              color: "#c0392b",
+              color: "var(--danger)",
               fontSize: "1.1rem",
             }}
           >
@@ -190,10 +190,17 @@ function CartSummary({
         </div>
       ))}
 
-      <div style={{ marginTop: "16px", padding: "14px", background: "#e6f1fb", borderRadius: "8px" }}>
+      <div
+        style={{
+          marginTop: "16px",
+          padding: "14px",
+          background: "var(--accent-soft)",
+          borderRadius: "8px",
+        }}
+      >
         <div style={{ display: "flex", justifyContent: "space-between" }}>
-          <span style={{ fontWeight: 700, color: "#001f3f" }}>Total:</span>
-          <span style={{ fontWeight: 800, fontSize: "1.15rem", color: "#003f7f" }}>
+          <span style={{ fontWeight: 700, color: "var(--text-primary)" }}>Total:</span>
+          <span style={{ fontWeight: 800, fontSize: "1.15rem", color: "var(--accent)" }}>
             ${total.toLocaleString()}
           </span>
         </div>
@@ -203,7 +210,7 @@ function CartSummary({
             width: "100%",
             marginTop: "12px",
             padding: "10px",
-            background: "#00a651",
+            background: "var(--success-strong)",
             color: "#fff",
             border: "none",
             borderRadius: "8px",
@@ -254,7 +261,7 @@ export default function ShoppingCart(): React.JSX.Element {
       }}
     >
       <div>
-        <h3 style={{ color: "#001f3f", marginBottom: "16px" }}>Catalogo</h3>
+        <h3 style={{ color: "var(--text-primary)", marginBottom: "16px" }}>Catalogo</h3>
         <div
           style={{
             display: "grid",
@@ -274,11 +281,11 @@ export default function ShoppingCart(): React.JSX.Element {
 
       <aside
         style={{
-          background: "#fff",
-          border: "1px solid #e2e8f0",
+          background: "var(--bg-card)",
+          border: "1px solid var(--border)",
           borderRadius: "12px",
           padding: "20px",
-          boxShadow: "0 2px 10px rgba(0,63,127,.08)",
+          boxShadow: "0 2px 10px var(--shadow)",
         }}
       >
         <CartSummary

@@ -27,18 +27,18 @@ function SummaryCard({ titulo, valor, detalle }: SummaryCardProps): React.JSX.El
   return (
     <article
       style={{
-        background: "#fff",
-        border: "1px solid #e2e8f0",
+        background: "var(--bg-card)",
+        border: "1px solid var(--border)",
         borderRadius: "12px",
         padding: "18px",
-        boxShadow: "0 2px 8px rgba(0,63,127,.06)",
+        boxShadow: "0 2px 8px var(--shadow)",
       }}
     >
-      <p style={{ margin: "0 0 6px", color: "#5a6a7e", fontSize: ".8rem", fontWeight: 700 }}>
+      <p style={{ margin: "0 0 6px", color: "var(--text-secondary)", fontSize: ".8rem", fontWeight: 700 }}>
         {titulo}
       </p>
-      <h3 style={{ margin: "0 0 4px", color: "#001f3f", fontSize: "1.45rem" }}>{valor}</h3>
-      <span style={{ color: "#5a6a7e", fontSize: ".78rem" }}>{detalle}</span>
+      <h3 style={{ margin: "0 0 4px", color: "var(--text-primary)", fontSize: "1.45rem" }}>{valor}</h3>
+      <span style={{ color: "var(--text-secondary)", fontSize: ".78rem" }}>{detalle}</span>
     </article>
   );
 }
@@ -81,7 +81,7 @@ export default function SalesDashboard(): React.JSX.Element {
           marginBottom: "20px",
         }}
       >
-        <label style={{ color: "#1a2332", fontWeight: 700 }}>
+        <label style={{ color: "var(--text-body)", fontWeight: 700 }}>
           Periodo:{" "}
           <select
             value={periodo}
@@ -89,11 +89,11 @@ export default function SalesDashboard(): React.JSX.Element {
             style={{
               marginLeft: "8px",
               padding: "8px 12px",
-              border: "2px solid #003f7f",
+              border: "2px solid var(--accent)",
               borderRadius: "8px",
-              color: "#003f7f",
+              color: "var(--accent)",
               fontWeight: 700,
-              background: "#fff",
+              background: "var(--input-bg)",
             }}
           >
             {periodos.map((item: string) => (
@@ -109,7 +109,7 @@ export default function SalesDashboard(): React.JSX.Element {
           onClick={() => setOrden((actual: OrdenVentas) => (actual === "asc" ? "desc" : "asc"))}
           style={{
             padding: "9px 16px",
-            background: "#003f7f",
+            background: "var(--accent)",
             color: "#fff",
             border: "none",
             borderRadius: "8px",
@@ -151,12 +151,12 @@ export default function SalesDashboard(): React.JSX.Element {
           style={{
             width: "100%",
             borderCollapse: "collapse",
-            background: "#fff",
+            background: "var(--bg-card)",
             borderRadius: "12px",
             overflow: "hidden",
           }}
         >
-          <thead style={{ background: "#003f7f", color: "#fff" }}>
+          <thead style={{ background: "var(--table-header-bg)", color: "var(--table-header-text)" }}>
             <tr>
               <th style={{ textAlign: "left", padding: "12px" }}>Mes</th>
               <th style={{ textAlign: "left", padding: "12px" }}>Trimestre</th>
@@ -165,12 +165,12 @@ export default function SalesDashboard(): React.JSX.Element {
           </thead>
           <tbody>
             {ventasOrdenadas.map((venta: VentaMensual) => (
-              <tr key={venta.mes} style={{ borderBottom: "1px solid #e2e8f0" }}>
-                <td style={{ padding: "12px", color: "#1a2332", fontWeight: 600 }}>
+              <tr key={venta.mes} style={{ borderBottom: "1px solid var(--border)" }}>
+                <td style={{ padding: "12px", color: "var(--text-body)", fontWeight: 600 }}>
                   {venta.mes}
                 </td>
-                <td style={{ padding: "12px", color: "#5a6a7e" }}>{venta.trimestre}</td>
-                <td style={{ padding: "12px", textAlign: "right", color: "#003f7f", fontWeight: 800 }}>
+                <td style={{ padding: "12px", color: "var(--text-secondary)" }}>{venta.trimestre}</td>
+                <td style={{ padding: "12px", textAlign: "right", color: "var(--accent)", fontWeight: 800 }}>
                   ${venta.ventas.toLocaleString()}
                 </td>
               </tr>

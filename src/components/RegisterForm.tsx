@@ -84,8 +84,14 @@ export default function RegisterForm(): React.JSX.Element {
     padding: "10px 14px",
     borderRadius: "8px",
     border: `2px solid ${
-      errores[campo] ? "#c0392b" : formData[campo] ? "#00a651" : "#e2e8f0"
+      errores[campo]
+        ? "var(--danger)"
+        : formData[campo]
+          ? "var(--success-strong)"
+          : "var(--border)"
     }`,
+    background: "var(--input-bg)",
+    color: "var(--text-body)",
     fontSize: "0.9rem",
     outline: "none",
     boxSizing: "border-box",
@@ -97,16 +103,16 @@ export default function RegisterForm(): React.JSX.Element {
     return (
       <div
         style={{
-          background: "#edfaf3",
-          border: "2px solid #00a651",
+          background: "var(--bg-success)",
+          border: "2px solid var(--success-strong)",
           borderRadius: "12px",
           padding: "32px",
           textAlign: "center",
           maxWidth: "460px",
         }}
       >
-        <h3 style={{ color: "#007a3d", margin: "0 0 8px" }}>Registro exitoso</h3>
-        <p style={{ color: "#5a6a7e" }}>
+        <h3 style={{ color: "var(--success)", margin: "0 0 8px" }}>Registro exitoso</h3>
+        <p style={{ color: "var(--text-secondary)" }}>
           Bienvenido/a, <strong>{formData.nombre}</strong>
         </p>
         <button
@@ -115,7 +121,7 @@ export default function RegisterForm(): React.JSX.Element {
           style={{
             marginTop: "16px",
             padding: "8px 24px",
-            background: "#003f7f",
+            background: "var(--accent)",
             color: "#fff",
             border: "none",
             borderRadius: "8px",
@@ -132,20 +138,20 @@ export default function RegisterForm(): React.JSX.Element {
   return (
     <div
       style={{
-        background: "#fff",
-        border: "1px solid #e2e8f0",
+        background: "var(--bg-card)",
+        border: "1px solid var(--border)",
         borderRadius: "12px",
         padding: "32px",
         width: "100%",
         maxWidth: "460px",
-        boxShadow: "0 2px 12px rgba(0,63,127,.08)",
+        boxShadow: "0 2px 12px var(--shadow)",
       }}
     >
-      <h3 style={{ color: "#001f3f", marginBottom: "24px" }}>Crear cuenta</h3>
+      <h3 style={{ color: "var(--text-primary)", marginBottom: "24px" }}>Crear cuenta</h3>
 
       {(["nombre", "email", "password", "confirmar"] as Campo[]).map((campo) => (
         <div key={campo} style={{ marginBottom: campo === "confirmar" ? "24px" : "18px" }}>
-          <label style={{ fontWeight: 600, color: "#1a2332", fontSize: ".9rem" }}>
+          <label style={{ fontWeight: 600, color: "var(--text-body)", fontSize: ".9rem" }}>
             {campo === "nombre"
               ? "Nombre completo"
               : campo === "email"
@@ -172,7 +178,7 @@ export default function RegisterForm(): React.JSX.Element {
             style={inputStyle(campo)}
           />
           {errores[campo] && (
-            <p style={{ color: "#c0392b", fontSize: ".78rem", margin: "4px 0 0" }}>
+            <p style={{ color: "var(--danger)", fontSize: ".78rem", margin: "4px 0 0" }}>
               {errores[campo]}
             </p>
           )}
@@ -185,7 +191,7 @@ export default function RegisterForm(): React.JSX.Element {
         style={{
           width: "100%",
           padding: "12px",
-          background: "#003f7f",
+          background: "var(--accent)",
           color: "#fff",
           border: "none",
           borderRadius: "8px",

@@ -2,9 +2,11 @@ import styles from "./page.module.css";
 import MovieGallery from "../components/MovieGallery";
 import ProductList from "../components/ProductList";
 import ProfileCard from "../components/ProfileCard";
+import RecipeApp from "../components/RecipeApp";
 import RegisterForm from "../components/RegisterForm";
 import SalesDashboard from "../components/SalesDashboard";
 import ShoppingCart from "../components/ShoppingCart";
+import TaskManager from "../components/TaskManager";
 
 interface ProfileProps {
   nombre: string;
@@ -39,9 +41,8 @@ export default function Home() {
   return (
     <main className={styles.main}>
       <div className={styles.container}>
-        <h1 className={styles.title}>Guia 3 - Componentes React con TypeScript</h1>
         <p className={styles.subtitle}>
-          Ejercicios principales y complementarios implementados en Next.js.
+          Ejercicios, complementarios y tareas de la Guia 3 en Next.js.
         </p>
 
         <section className={styles.section}>
@@ -107,6 +108,26 @@ export default function Home() {
             JSON local, selector de periodo, tarjetas de resumen y tabla ordenable.
           </p>
           <SalesDashboard />
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>
+            Tarea 1 - Aplicacion de Recetas de Cocina
+          </h2>
+          <p className={styles.sectionText}>
+            JSON local, filtro por categoria, buscador por nombre y panel lateral.
+          </p>
+          <RecipeApp />
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>
+            Tarea 2 - Gestor de Tareas con Prioridades
+          </h2>
+          <p className={styles.sectionText}>
+            Tipos de union, filtros simultaneos, selector de estado y conteos tipados.
+          </p>
+          <TaskManager />
         </section>
       </div>
     </main>

@@ -54,9 +54,10 @@ export default function ProductList(): React.JSX.Element {
             style={{
               padding: "6px 18px",
               borderRadius: "20px",
-              border: "2px solid #003f7f",
-              background: categoriaActiva === categoria ? "#003f7f" : "transparent",
-              color: categoriaActiva === categoria ? "#fff" : "#003f7f",
+              border: "2px solid var(--accent)",
+              background:
+                categoriaActiva === categoria ? "var(--accent)" : "transparent",
+              color: categoriaActiva === categoria ? "#fff" : "var(--accent)",
               fontWeight: 600,
               cursor: "pointer",
               textTransform: "capitalize",
@@ -67,7 +68,7 @@ export default function ProductList(): React.JSX.Element {
         ))}
       </div>
 
-      <p style={{ color: "#5a6a7e", fontSize: ".88rem", marginBottom: "16px" }}>
+      <p style={{ color: "var(--text-secondary)", fontSize: ".88rem", marginBottom: "16px" }}>
         Mostrando <strong>{productosFiltrados.length}</strong> producto(s)
       </p>
 
@@ -82,11 +83,11 @@ export default function ProductList(): React.JSX.Element {
           <article
             key={producto.id}
             style={{
-              background: "#fff",
-              border: "1px solid #e2e8f0",
+              background: "var(--bg-card)",
+              border: "1px solid var(--border)",
               borderRadius: "10px",
               padding: "18px",
-              boxShadow: "0 2px 6px rgba(0,63,127,.06)",
+              boxShadow: "0 2px 6px var(--shadow)",
             }}
           >
             <div
@@ -99,8 +100,8 @@ export default function ProductList(): React.JSX.Element {
             >
               <span
                 style={{
-                  background: "#e6f1fb",
-                  color: "#003f7f",
+                  background: "var(--accent-soft)",
+                  color: "var(--accent)",
                   padding: "2px 8px",
                   borderRadius: "4px",
                   fontSize: ".7rem",
@@ -114,16 +115,16 @@ export default function ProductList(): React.JSX.Element {
                 style={{
                   fontSize: ".7rem",
                   fontWeight: 700,
-                  color: producto.enStock ? "#007a3d" : "#c0392b",
+                  color: producto.enStock ? "var(--success)" : "var(--danger)",
                 }}
               >
                 {producto.enStock ? "En stock" : "Agotado"}
               </span>
             </div>
-            <h4 style={{ margin: "12px 0 6px", color: "#1a2332", fontSize: ".95rem" }}>
+            <h4 style={{ margin: "12px 0 6px", color: "var(--text-body)", fontSize: ".95rem" }}>
               {producto.nombre}
             </h4>
-            <p style={{ color: "#003f7f", fontWeight: 800, fontSize: "1.1rem", margin: 0 }}>
+            <p style={{ color: "var(--accent)", fontWeight: 800, fontSize: "1.1rem", margin: 0 }}>
               ${producto.precio.toLocaleString()}
             </p>
           </article>

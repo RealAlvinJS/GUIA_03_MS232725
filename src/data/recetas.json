@@ -1,0 +1,117 @@
+[
+  {
+    "id": 1,
+    "nombre": "Pasta Alfredo",
+    "imagen": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80",
+    "tiempoPreparacion": 25,
+    "categoria": "italiana",
+    "ingredientes": [
+      { "nombre": "Fettuccine", "cantidad": "400 g" },
+      { "nombre": "Crema", "cantidad": "200 ml" },
+      { "nombre": "Queso parmesano", "cantidad": "100 g" },
+      { "nombre": "Mantequilla", "cantidad": "50 g" }
+    ],
+    "pasos": [
+      "Cocer la pasta en agua con sal hasta que este al dente.",
+      "Derretir la mantequilla y agregar la crema a fuego bajo.",
+      "Incorporar el parmesano y revolver hasta espesar.",
+      "Mezclar con la pasta y servir caliente."
+    ]
+  },
+  {
+    "id": 2,
+    "nombre": "Tacos de Pollo",
+    "imagen": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80",
+    "tiempoPreparacion": 30,
+    "categoria": "mexicana",
+    "ingredientes": [
+      { "nombre": "Pechuga de pollo", "cantidad": "500 g" },
+      { "nombre": "Tortillas", "cantidad": "8 unidades" },
+      { "nombre": "Cebolla", "cantidad": "1 unidad" },
+      { "nombre": "Cilantro", "cantidad": "1 manojo" }
+    ],
+    "pasos": [
+      "Cocinar el pollo con especias hasta dorar.",
+      "Desmenuzar el pollo y reservar.",
+      "Calentar las tortillas.",
+      "Armar los tacos con pollo, cebolla y cilantro."
+    ]
+  },
+  {
+    "id": 3,
+    "nombre": "Ensalada Cesar",
+    "imagen": "https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=600&q=80",
+    "tiempoPreparacion": 15,
+    "categoria": "ensaladas",
+    "ingredientes": [
+      { "nombre": "Lechuga romana", "cantidad": "1 unidad" },
+      { "nombre": "Crutones", "cantidad": "1 taza" },
+      { "nombre": "Queso parmesano", "cantidad": "50 g" },
+      { "nombre": "Aderezo Cesar", "cantidad": "4 cucharadas" }
+    ],
+    "pasos": [
+      "Lavar y cortar la lechuga.",
+      "Agregar crutones y parmesano.",
+      "Mezclar con el aderezo.",
+      "Servir de inmediato."
+    ]
+  },
+  {
+    "id": 4,
+    "nombre": "Sopa de Tomate",
+    "imagen": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80",
+    "tiempoPreparacion": 40,
+    "categoria": "sopas",
+    "ingredientes": [
+      { "nombre": "Tomates", "cantidad": "6 unidades" },
+      { "nombre": "Cebolla", "cantidad": "1 unidad" },
+      { "nombre": "Ajo", "cantidad": "2 dientes" },
+      { "nombre": "Caldo de verduras", "cantidad": "500 ml" }
+    ],
+    "pasos": [
+      "Sofreir cebolla y ajo.",
+      "Agregar tomates picados y cocinar 10 minutos.",
+      "Incorporar el caldo y hervir.",
+      "Licuar y servir caliente."
+    ]
+  },
+  {
+    "id": 5,
+    "nombre": "Brownie de Chocolate",
+    "imagen": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80",
+    "tiempoPreparacion": 45,
+    "categoria": "postres",
+    "ingredientes": [
+      { "nombre": "Chocolate", "cantidad": "200 g" },
+      { "nombre": "Mantequilla", "cantidad": "150 g" },
+      { "nombre": "Azucar", "cantidad": "150 g" },
+      { "nombre": "Huevos", "cantidad": "3 unidades" },
+      { "nombre": "Harina", "cantidad": "100 g" }
+    ],
+    "pasos": [
+      "Derretir chocolate con mantequilla.",
+      "Batir huevos con azucar e incorporar.",
+      "Agregar harina y mezclar.",
+      "Hornear a 180 C durante 25 minutos."
+    ]
+  },
+  {
+    "id": 6,
+    "nombre": "Arroz Frito Asiatico",
+    "imagen": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80",
+    "tiempoPreparacion": 20,
+    "categoria": "asiatica",
+    "ingredientes": [
+      { "nombre": "Arroz cocido", "cantidad": "3 tazas" },
+      { "nombre": "Huevos", "cantidad": "2 unidades" },
+      { "nombre": "Zanahoria", "cantidad": "1 unidad" },
+      { "nombre": "Salsa de soya", "cantidad": "3 cucharadas" }
+    ],
+    "pasos": [
+      "Saltear verduras en un wok.",
+      "Agregar huevos y revolver.",
+      "Incorporar el arroz y la salsa de soya.",
+      "Cocinar 5 minutos y servir."
+    ]
+  }
+]

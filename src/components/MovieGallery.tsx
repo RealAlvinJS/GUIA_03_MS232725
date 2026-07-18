@@ -69,13 +69,13 @@ function MovieCard({ pelicula, onSelect }: MovieCardProps): React.JSX.Element {
       onClick={() => onSelect(pelicula)}
       style={{
         padding: 0,
-        border: "1px solid #e2e8f0",
+        border: "1px solid var(--border)",
         borderRadius: "12px",
         overflow: "hidden",
-        background: "#fff",
+        background: "var(--bg-card)",
         cursor: "pointer",
         textAlign: "left",
-        boxShadow: "0 2px 8px rgba(0,63,127,.08)",
+        boxShadow: "0 2px 8px var(--shadow)",
       }}
     >
       <Image
@@ -86,10 +86,10 @@ function MovieCard({ pelicula, onSelect }: MovieCardProps): React.JSX.Element {
         style={{ width: "100%", height: "180px", objectFit: "cover", display: "block" }}
       />
       <div style={{ padding: "16px" }}>
-        <h3 style={{ margin: "0 0 6px", color: "#001f3f", fontSize: "1rem" }}>
+        <h3 style={{ margin: "0 0 6px", color: "var(--text-primary)", fontSize: "1rem" }}>
           {pelicula.titulo}
         </h3>
-        <p style={{ margin: 0, color: "#5a6a7e", fontSize: ".85rem" }}>{pelicula.anio}</p>
+        <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: ".85rem" }}>{pelicula.anio}</p>
       </div>
     </button>
   );
@@ -103,11 +103,11 @@ function MovieModal({ pelicula, onClose }: ModalProps): React.JSX.Element {
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 20,
+        zIndex: 60,
         display: "grid",
         placeItems: "center",
         padding: "20px",
-        background: "rgba(0, 31, 63, .68)",
+        background: "var(--overlay)",
       }}
     >
       <section
@@ -118,7 +118,7 @@ function MovieModal({ pelicula, onClose }: ModalProps): React.JSX.Element {
         style={{
           width: "100%",
           maxWidth: "620px",
-          background: "#fff",
+          background: "var(--bg-card)",
           borderRadius: "16px",
           overflow: "hidden",
           boxShadow: "0 20px 60px rgba(0,0,0,.25)",
@@ -134,16 +134,16 @@ function MovieModal({ pelicula, onClose }: ModalProps): React.JSX.Element {
         <div style={{ padding: "24px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: "16px" }}>
             <div>
-              <h3 id="movie-modal-title" style={{ color: "#001f3f", margin: "0 0 4px" }}>
+              <h3 id="movie-modal-title" style={{ color: "var(--text-primary)", margin: "0 0 4px" }}>
                 {pelicula.titulo}
               </h3>
-              <p style={{ margin: 0, color: "#5a6a7e" }}>
+              <p style={{ margin: 0, color: "var(--text-secondary)" }}>
                 {pelicula.anio} | Dir. {pelicula.director}
               </p>
             </div>
-            <strong style={{ color: "#003f7f" }}>{pelicula.calificacion}/10</strong>
+            <strong style={{ color: "var(--accent)" }}>{pelicula.calificacion}/10</strong>
           </div>
-          <p style={{ color: "#1a2332", lineHeight: 1.6, margin: "18px 0 0" }}>
+          <p style={{ color: "var(--text-body)", lineHeight: 1.6, margin: "18px 0 0" }}>
             {pelicula.sinopsis}
           </p>
           <button
@@ -152,7 +152,7 @@ function MovieModal({ pelicula, onClose }: ModalProps): React.JSX.Element {
             style={{
               marginTop: "20px",
               padding: "10px 20px",
-              background: "#003f7f",
+              background: "var(--accent)",
               color: "#fff",
               border: "none",
               borderRadius: "8px",
